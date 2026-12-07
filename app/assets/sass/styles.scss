@@ -76,6 +76,9 @@ $badge-padding-x:                   1em;
 $card-cap-padding-y:                .75rem;
 $card-cap-padding-x:                1.25rem;
 
+$list-group-item-padding-y:         .75rem;
+$list-group-item-padding-x:         1.25rem;
+
 @import "bootstrap-5.3.8/bootstrap.scss";
 @import "fontawesome-5.15.4/fontawesome.scss";
 @import "fontawesome-5.15.4/solid.scss";
@@ -195,6 +198,10 @@ h1.card-header, h2, h3 {
     width: 100%;
   }
 
+}
+
+.card-body.row {
+  padding-top: 1.25rem;
 }
 
 .card-body .list-group-item div {
