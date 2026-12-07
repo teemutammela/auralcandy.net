@@ -78,7 +78,7 @@ __Teemu Tammela__
 * __Performance Optimization__
 	* Efficient use of caching, content compression and headers on the application level
 	* Low amount of HTTP requests and memory footprint
-	* JavaScript and SASS asset pipeline via [Grunt](https://gruntjs.com/)
+	* JavaScript and Sass assets compiled with UglifyJS and Dart Sass
 	* Full [Cloudflare](https://www.cloudflare.com/) compatibility
 
 * __Certification__
@@ -94,7 +94,6 @@ __1)__ Unless prevented by browser autoplay policy. See [Media Engagement Index]
 * [Ruby](https://www.ruby-lang.org/en/)
 * [Bundler](http://bundler.io/)
 * [npm](http://www.npmjs.com/)
-* [Grunt](https://gruntjs.com/)
 * [Contentful account](https://www.contentful.com/) & [Contentful CLI](https://github.com/contentful/contentful-cli)
 * [Heroku account](https://www.heroku.com/) & [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli)
 
@@ -207,14 +206,13 @@ __NOTE!__ Before deploying your site to public production environment, change th
 __1)__ Install the required _npm_ packages listed in `package.json`.
 
 ```shell
-$ npm install
-$ npm install -g grunt-cli
+$ npm ci
 ```
 
-__2)__ Launch the task runner while working with JavaScripts and stylesheets. Upon file save, `*.js` and `*.scss` files in directories `/assets/javascripts/` and `/assets/sass/` will be combined and compressed into target directories `/public/javascripts/` and `/public/stylesheets/` as configured in `Gruntfile.js`.
+__2)__ Run `npm run build` to compile both assets once. To rebuild the corresponding bundle whenever a JavaScript or Sass file changes, run:
 
 ```shell
-$ npx grunt watch
+$ npm run watch
 ```
 
 ## Application Structure
