@@ -80,7 +80,7 @@ class Podcast < Sinatra::Base
     set :environment, :production, :static
     set :static_cache_control, [:public, { max_age: 60 * 60 * 24 * 365 }]
 
-    enable :quiet
-    disable :reload_templates, :dump_errors, :show_exceptions, :asset_stamp
+    enable :quiet, :asset_stamp
+    disable :reload_templates, :dump_errors, :show_exceptions
   end
 end
