@@ -70,6 +70,6 @@
     <%= erb :footer, :locals => site_locals[:footer] %>
     <%= erb :player %>
     <%= erb :loading %>
-    <%= javascript_include_tag "scripts.min.js", :async => "async", :type => false %>
+    <%= erb :scripts %>
   <% end %>
 <% end %>

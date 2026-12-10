@@ -1,0 +1,2 @@
+<% js_version = Digest::SHA256.file(File.join(settings.public_folder, "javascripts/scripts.min.js")).hexdigest %>
+<%= javascript_include_tag "scripts.min.js?v=#{js_version}", :async => "async", :type => false %>

@@ -30,7 +30,8 @@
 	<%= tag :link, :href => previous_url, :rel => "prev" if defined?(previous_url) && previous_url %>
 	<%= tag :link, :href => next_url, :rel => "next" if defined?(next_url) && next_url %>
 	<%= tag :link, :href => "https://fonts.gstatic.com", :rel => "preconnect" %>
-	<%= tag :link, :href => "#{base_url}/stylesheets/styles.min.css", :rel => "stylesheet", :type => "text/css", :media => "screen" %>	
+	<% css_version = Digest::SHA256.file(File.join(settings.public_folder, "stylesheets/styles.min.css")).hexdigest %>
+	<%= stylesheet_link_tag "styles.min.css?v=#{css_version}", :media => "screen" %>
 	<%= feed_tag :rss, "#{base_url}/podcast", :title => "Podcast" %>
 	<%= favicon_tag "#{base_url}/images/favicon/favicon.png", :rel => "shortcut icon", :type => "image/x-icon" %>
 	<%= favicon_tag "#{base_url}/images/favicon/apple.png", :rel => "apple-touch-icon", :type => "image/x-icon" %>
