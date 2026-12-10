@@ -62,6 +62,11 @@ $headings-font-family:        inherit;
 $headings-color:              inherit;
 $small-font-size:             80%;
 
+$navbar-light-color:                $body-secondary-color;
+$navbar-light-hover-color:          var(--bs-link-hover-color);
+$navbar-light-brand-color:          $navbar-light-color;
+$navbar-light-brand-hover-color:    $navbar-light-hover-color;
+
 $navbar-dark-color:                 $gray-500;
 $navbar-dark-hover-color:           $gray-100;
 $navbar-dark-active-color:          $gray-100;
@@ -112,10 +117,7 @@ h1.card-header, h2, h3 {
 }
 
 .site-hero {
-  background-image: url("/images/layout/header.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  background-image: linear-gradient(45deg, $gray-900, $gray-700);
   text-shadow: 1px 1px 1px #111111;
 
   h1 {
@@ -168,6 +170,10 @@ h1.card-header, h2, h3 {
 
 .text-justify {
   text-align: justify !important;
+}
+
+.btn-outline-primary {
+  --bs-btn-hover-color: #{$white};
 }
 
 .bg-light {
