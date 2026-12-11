@@ -94,6 +94,16 @@ $list-group-item-padding-x:         1.25rem;
   font-family: "Open Sans", sans-serif;
 }
 
+body {
+  --bs-body-font-size: clamp(.9375rem, .90625rem + .125vw, 1rem);
+}
+
+.btn {
+  --bs-btn-font-size: var(--bs-body-font-size);
+  max-width: 100%;
+  @include text-truncate();
+}
+
 h1, h2, h3 {
   font-weight: normal !important;
   white-space: nowrap;
@@ -101,22 +111,20 @@ h1, h2, h3 {
   text-overflow: ellipsis;
 }
 
-h1.card-header, h2, h3 {
-  font-size: $font-size-base;
+h1.card-header, h2, h3, .form-select {
+  font-size: var(--bs-body-font-size);
 }
 
 .site-hero {
-  background-image: linear-gradient(65deg, $gray-900, $gray-700);
+  $highlight: mix($gray-700, $gray-800, 35%);
+  $shadow: mix($gray-800, $gray-900, 20%);
+
+  background-image: linear-gradient(65deg,
+    $gray-900, $shadow 6%, $gray-800 17%, $highlight 25%, $gray-800 33%, $shadow 44%,
+    $gray-900 50%, $shadow 56%, $gray-800 67%, $highlight 75%, $gray-800 83%, $shadow 94%, $gray-900);
   text-shadow: 1px 1px 1px #111111;
 
   &.home-hero {
-    $highlight: mix($gray-700, $gray-800, 35%);
-    $shadow: mix($gray-800, $gray-900, 20%);
-
-    background-image: linear-gradient(65deg,
-      $gray-900, $shadow 6%, $gray-800 17%, $highlight 25%, $gray-800 33%, $shadow 44%,
-      $gray-900 50%, $shadow 56%, $gray-800 67%, $highlight 75%, $gray-800 83%, $shadow 94%, $gray-900);
-
     .podcast-icon {
       filter: grayscale(1);
     }
@@ -134,14 +142,18 @@ h1.card-header, h2, h3 {
 
   #description {
     color: $gray-400;
-    font-size: clamp(.875rem, .6875rem + .75vw, 1.25rem);
+    font-size: clamp(var(--description-min, .875rem), .6875rem + .75vw, 1.25rem);
   }
 
   .lead {
-    color: $gray-200;
+    --description-min: 1rem;
 
     p {
       text-align: justify;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
 
     a {
@@ -160,9 +172,19 @@ h1.card-header, h2, h3 {
     text-shadow: none !important;
   }
 
+  .btn-lg {
+    --bs-btn-font-size: clamp(1rem, .875rem + .5vw, 1.25rem);
+  }
+
   #footnote {
-    margin: 0 auto;
-    max-width: 75%;
+    color: $gray-600;
+    font-size: clamp(.75rem, .6875rem + .25vw, $font-size-sm);
+    margin-top: $spacer * 2;
+    padding-bottom: $spacer * 2;
+
+    @media (orientation: landscape) {
+      margin-top: $spacer * 4;
+    }
 
     a {
       white-space: nowrap;
@@ -175,7 +197,6 @@ h1.card-header, h2, h3 {
     a:hover, a:active {
       color: $gray-200;
     }
-
   }
 
 }
@@ -228,6 +249,10 @@ h1.card-header, h2, h3 {
 
 .card-body.row {
   padding-top: 1.25rem;
+
+  > .col {
+    min-width: 0;
+  }
 }
 
 .card-body .list-group-item div {
@@ -322,30 +347,6 @@ h1.card-header, h2, h3 {
     font-size: $font-size-base !important;
   }
 
-  .site-hero {
-    padding-bottom: $spacer * 2;
-
-    .site-hero-heading {
-      font-size: $font-size-lg * 1.25;
-      margin: $spacer * 2 0 0 0;
-    }
-
-    .lead {
-      margin: $spacer auto $spacer * 2 auto;
-    }
-
-    .lead, .btn {
-      font-size: $font-size-base;
-    }
-
-    #footnote {
-      max-width: 75vw;
-      margin-top: $spacer * 2;
-      font-size: $font-size-sm * 0.75;
-    }
-
-  }
-
   #loading-indicator {
     top: 40vh;
     left: 40vw;
@@ -369,26 +370,6 @@ h1.card-header, h2, h3 {
 
 @media screen and (orientation:landscape) {
 
-  .site-hero {
-    padding-bottom: $spacer * 2;
-
-    .site-hero-heading {
-      font-size: $font-size-lg * 3;
-      margin: $spacer * 6 0 0 0;
-    }
-
-    .lead {
-      margin: $spacer auto $spacer * 4 auto;
-      font-size: $font-size-lg;
-    }
-
-    #footnote {
-      margin-top: $spacer * 4;
-      font-size: $font-size-sm;
-    }
-
-  }
-
   #loading-indicator {
     top: 35vh;
     left: 45vw;
@@ -410,124 +391,11 @@ h1.card-header, h2, h3 {
 
 }
 
-@media (orientation:landscape) and (min-width: 1921px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 35vw;
-    }
-
-    #footnote {
-      max-width: 25vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 1920px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 40vw;
-    }
-
-    #footnote {
-      max-width: 30vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 1375px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 60vw;
-    }
-
-    #footnote {
-      max-width: 45vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 920px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 70vw;
-    }
-
-    #footnote {
-      max-width: 50vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 790px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 75vw;
-    }
-
-    #footnote {
-      max-width: 65vw;
-    }
-
-  }
-
-}
-
-@media (orientation:portrait) and (min-width: 1024px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 60vw;
-    }
-
-    #footnote {
-      max-width: 50vw;
-    }
-
-  }
-
-}
-
-@media (orientation:portrait) and (min-width: 768px) and (max-width: 1023px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 75vw;
-    }
-
-    #footnote {
-      max-width: 60vw;
-    }
-
-  }
-
-}
-
 @media (max-width: 768px) {
 
   #episode-search {
 
     select {
-      font-size: $font-size-sm;
       margin: 2px 0;
     }
 

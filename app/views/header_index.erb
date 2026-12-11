@@ -2,9 +2,9 @@
   <%= erb :navigation, :locals => { :brand => brand } %>
   <% content_tag :div, :class => "site-hero home-hero text-center text-light py-5" do %>
     <% content_tag :div, :class => "container py-lg-5" do %>
-      <%= content_tag :h1, brand, :class => "display-1 lh-1 text-wrap mb-2" %>
-      <%= content_tag :p, tagline, :id => "tagline", :class => "display-5 mb-4" %>
-      <%= content_tag :p, description, :id => "description", :class => "col-lg-8 mx-auto mb-0", :itemprop => "description" %>
+      <%= content_tag :h1, brand, :class => "display-1 lh-1 text-wrap px-3 px-md-0 mb-2" %>
+      <%= content_tag :p, tagline, :id => "tagline", :class => "display-5 text-truncate mb-4" %>
+      <%= content_tag :p, description, :id => "description", :class => "col-lg-8 mx-auto px-3 px-md-0 mb-0", :itemprop => "description" %>
       <% content_tag :div, :class => "d-flex flex-wrap justify-content-center gap-3 mt-5" do %>
         <% [
           ["Apple Podcasts", "apple", "https://podcasts.apple.com/podcast/id291192514"],

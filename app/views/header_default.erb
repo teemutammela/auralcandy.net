@@ -1,11 +1,11 @@
 <% content_tag :header, :class => "box-shadow" do %>
   <%= erb :navigation, :locals => { :brand => brand } %>
-  <% content_tag :div, :class => "site-hero d-flex flex-column text-center" do %>
-    <% content_tag :div, :class => "container" do %>
-      <%= content_tag :h1, title, :class => "site-hero-heading" %>
-      <%= content_tag :div, description, :class => "lead", :itemprop => "description" %>
-      <%= link_to button_text, button_url, :class => defined?(image_url) ? "btn btn-lg btn-outline-primary play-button" : "btn btn-lg btn-outline-primary", :title => button_title, :data => button_data %>
-      <%= content_tag :div, footnote, :id => "footnote", :class => "text-muted" %>
+  <% content_tag :div, :class => "site-hero text-center text-light pt-5" do %>
+    <% content_tag :div, :class => "container pt-lg-5" do %>
+      <%= content_tag :h1, title, :class => "display-4 lh-1 text-truncate px-3 px-md-0 mb-4" %>
+      <%= content_tag :div, description, :id => "description", :class => "lead col-lg-8 mx-auto px-3 px-md-0", :itemprop => "description" %>
+      <%= link_to button_text, button_url, :class => defined?(image_url) ? "btn btn-lg btn-outline-primary mt-5 play-button" : "btn btn-lg btn-outline-primary mt-5", :title => button_title, :data => button_data %>
+      <%= content_tag :div, footnote, :id => "footnote", :class => "col-lg-8 mx-auto" %>
     <% end %>
   <% end %>
 <% end %>
