@@ -14,13 +14,8 @@
     :header => {
       :brand         => current_brand.name,
       :links         => site_locals[:links],
-      :title         => current_brand.tagline,
-      :description   => current_brand.short_description,
-      :button_text   => "Subscribe",
-      :button_title  => "Subscribe via RSS",
-      :button_url    => subscribe_url,
-      :button_data   => false,
-      :footnote      => md(current_brand.compatibility)
+      :tagline       => current_brand.tagline,
+      :description   => current_brand.short_description
     }
   }
 %>
@@ -28,10 +23,10 @@
 <% content_tag :html, :lang => "en" do %>
   <%= erb :head, :locals => locals[:head] %>
   <% content_tag :body, :itemtype => "https://schema.org/WebPage", :itemscope => true, :data => {:bs_no_jquery => true} do %>
-    <%= erb :header, :locals => locals[:header] %>
+    <%= erb :home_header, :locals => locals[:header] %>
     <% content_tag :main do %>
       <%= erb :lightbox %>
-      <% content_tag :div, :class => "pt-4 pb-0 bg-light" do %>
+      <% content_tag :div, :class => "pt-4 pb-0 bg-body-secondary" do %>
         <% content_tag :div, :class => "container" do %>
           <%= erb :search, :locals => { form: site_locals[:search], selected: search_params } %>
           <% content_tag :div, :id => "episode-list", :data => search_params do %>

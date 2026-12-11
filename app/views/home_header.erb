@@ -1,0 +1,11 @@
+<% content_tag :header, :class => "box-shadow" do %>
+  <%= erb :navigation, :locals => { :brand => brand, :links => links } %>
+  <% content_tag :div, :class => "site-hero text-center text-light py-5" do %>
+    <% content_tag :div, :class => "container py-lg-5" do %>
+      <%= content_tag :h1, brand, :class => "display-1 lh-1 text-wrap mb-2" %>
+      <%= content_tag :p, tagline, :id => "tagline", :class => "display-5 mb-4" %>
+      <%= content_tag :p, description, :id => "description", :class => "col-lg-8 mx-auto mb-0", :itemprop => "description" %>
+      <%# link_to "Subscribe", "/podcast", :class => "btn btn-lg btn-outline-primary", :title => "Subscribe" %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -57,7 +57,7 @@
     <%= erb :header, :locals => locals[:header] %>
     <% content_tag :main do %>
       <%= erb :lightbox %>
-      <% content_tag :div, :class => "pt-4 pb-0 bg-light" do %>
+      <% content_tag :div, :class => "pt-4 pb-0 bg-body-secondary" do %>
         <% content_tag :div, :class => "container" do %>
           <%= erb :card, :locals => locals[:episode] %>
           <% search_params[:id] = episode.id %>

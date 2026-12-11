@@ -31,6 +31,7 @@ $light:         $gray-100;
 $dark:          $gray-800;
 
 $body-color:                $gray-900;
+$color-mode-type:           media-query;
 $body-secondary-color:      $gray-600;
 $link-decoration:           none;
 $link-hover-decoration:     none;
@@ -62,7 +63,7 @@ $headings-font-family:        inherit;
 $headings-color:              inherit;
 $small-font-size:             80%;
 
-$navbar-light-color:                $body-secondary-color;
+$navbar-light-color:                var(--bs-secondary-color);
 $navbar-light-hover-color:          var(--bs-link-hover-color);
 $navbar-light-brand-color:          $navbar-light-color;
 $navbar-light-brand-hover-color:    $navbar-light-hover-color;
@@ -117,12 +118,17 @@ h1.card-header, h2, h3 {
 }
 
 .site-hero {
-  background-image: linear-gradient(45deg, $gray-900, $gray-700);
+  background-image: linear-gradient(65deg, $gray-900, $gray-700);
   text-shadow: 1px 1px 1px #111111;
 
-  h1 {
+  h1, #tagline {
     color: $gray-200;
     font-family: "Passion One", sans-serif;
+  }
+
+  #description {
+    color: $gray-400;
+    font-size: clamp(.875rem, .6875rem + .75vw, 1.25rem);
   }
 
   .lead {
@@ -174,6 +180,11 @@ h1.card-header, h2, h3 {
 
 .btn-outline-primary {
   --bs-btn-hover-color: #{$white};
+
+  @include color-mode(dark) {
+    --bs-btn-color: var(--bs-link-color);
+    --bs-btn-border-color: var(--bs-link-color);
+  }
 }
 
 .bg-light {
@@ -186,6 +197,13 @@ h1.card-header, h2, h3 {
 
 .badge {
   text-transform: uppercase;
+}
+
+@include color-mode(dark) {
+  .genre-list .badge {
+    background-color: var(--bs-link-color) !important;
+    color: $gray-900 !important;
+  }
 }
 
 .lead, footer, .card-body p {
@@ -310,7 +328,7 @@ h1.card-header, h2, h3 {
   .site-hero {
     padding-bottom: $spacer * 2;
 
-    h1 {
+    .site-hero-heading {
       font-size: $font-size-lg * 1.25;
       margin: $spacer * 2 0 0 0;
     }
@@ -357,7 +375,7 @@ h1.card-header, h2, h3 {
   .site-hero {
     padding-bottom: $spacer * 2;
 
-    h1 {
+    .site-hero-heading {
       font-size: $font-size-lg * 3;
       margin: $spacer * 6 0 0 0;
     }
