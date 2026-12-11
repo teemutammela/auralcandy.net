@@ -23,7 +23,7 @@
 <% content_tag :html, :lang => "en" do %>
   <%= erb :head, :locals => locals[:head] %>
   <% content_tag :body, :itemtype => "https://schema.org/WebPage", :itemscope => true, :data => {:bs_no_jquery => true} do %>
-    <%= erb :home_header, :locals => locals[:header] %>
+    <%= erb :header_index, :locals => locals[:header] %>
     <% content_tag :main do %>
       <%= erb :lightbox %>
       <% content_tag :div, :class => "pt-4 pb-0 bg-body-secondary" do %>

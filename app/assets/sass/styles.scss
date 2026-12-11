@@ -105,21 +105,27 @@ h1.card-header, h2, h3 {
   font-size: $font-size-base;
 }
 
-.navbar-dark {
-
-  .navbar-brand {
-    color: $navbar-dark-color;
-  }
-
-  .navbar-brand:hover, .navbar-brand:active {
-    color: $navbar-dark-hover-color;
-  }
-
-}
-
 .site-hero {
   background-image: linear-gradient(65deg, $gray-900, $gray-700);
   text-shadow: 1px 1px 1px #111111;
+
+  &.home-hero {
+    $highlight: mix($gray-700, $gray-800, 35%);
+    $shadow: mix($gray-800, $gray-900, 20%);
+
+    background-image: linear-gradient(65deg,
+      $gray-900, $shadow 6%, $gray-800 17%, $highlight 25%, $gray-800 33%, $shadow 44%,
+      $gray-900 50%, $shadow 56%, $gray-800 67%, $highlight 75%, $gray-800 83%, $shadow 94%, $gray-900);
+
+    .podcast-icon {
+      filter: grayscale(1);
+    }
+
+    a:hover .podcast-icon, a:focus-visible .podcast-icon {
+      filter: none;
+    }
+
+  }
 
   h1, #tagline {
     color: $gray-200;
@@ -185,10 +191,6 @@ h1.card-header, h2, h3 {
     --bs-btn-color: var(--bs-link-color);
     --bs-btn-border-color: var(--bs-link-color);
   }
-}
-
-.bg-light {
-  background-color: $gray-200 !important;
 }
 
 .box-shadow {
@@ -302,11 +304,6 @@ h1.card-header, h2, h3 {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  #media-share-links a {
-    font-size: $font-size-sm !important;
-    text-shadow: none !important;
   }
 
 }
