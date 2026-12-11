@@ -34,26 +34,8 @@ module Sinatra
           @genres = genres
           @slugs  = slugs
 
-          # Build navigation menu
-          @navigation_links = @brand.navigation_menu.map do |navigation_item|
-            navigation_link = {
-              name: navigation_item.name,
-              description: navigation_item.description
-            }
-
-            case navigation_item.class.to_s
-            when 'NavigationLink'
-              navigation_link[:url] = navigation_item.link_url
-            when 'NavigationAnchor'
-              navigation_link[:url] = navigation_item.link_anchor
-            end
-
-            navigation_link
-          end
-
           # Site variables shared by views
           @site_locals = {
-            links: @navigation_links,
             search: {
               fields: {
                 brand: {

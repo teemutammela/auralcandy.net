@@ -250,10 +250,8 @@ Classes are included in `app/app.rb`. Classes are wrappers for corresponding Con
 | `DJ`								| `author`						| `dj.rb`										| Author DJ of a podcast episode.											  |
 | `Episode`						| `episode`						| `episode.rb`							| Podcast episode.																		 	|
 | `Label`							| `label`							| `label.rb`								| Recording label related to an episode.		           	|
-| `Navigation Anchor`	| `navigationAnchor`	| `navigation_anchor.rb`		| Navigation menu in-page anchor.												|
-| `Navigation Link`		| `navigationLink`		| `navigation_link.rb`			| Navigation menu internal or external URL.							|
 
-__1)__ `Brand` content model is also used to manage site's default settings and navigation menu links and anchors. Each `Brand` instance can have its unique navigation menu.
+__1)__ The `Brand` content model also manages the site's default settings. Navigation links are defined in `app/views/navigation.erb`.
 
 #### Audio File Hosting
 

@@ -26,8 +26,6 @@ require_relative('classes/brand')
 require_relative('classes/dj')
 require_relative('classes/episode')
 require_relative('classes/label')
-require_relative('classes/navigation_anchor')
-require_relative('classes/navigation_link')
 
 # Main application
 class Podcast < Sinatra::Base

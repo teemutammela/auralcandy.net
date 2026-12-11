@@ -8,10 +8,14 @@
     <% end %>
     <% content_tag :div, :class => "collapse navbar-collapse", :id => "main-navigation" do %>
       <% content_tag :ul, :class => "navbar-nav ms-auto" do %>
-        <% links.each do |link| %>
+        <% [
+          ["About", "#about", "About #{brand}"],
+          ["Contact", "#contact", "Contact #{brand} via E-mail or Phone"],
+          ["Gotham Audio Theatre", "https://open.spotify.com/show/6J0fn9mM7ySdZR4zm5divt", "Listen to Gotham Audio Theatre on Spotify"]
+        ].each do |name, url, title| %>
           <% content_tag :li, :class => "nav-item" do %>
-            <%= link_to link[:name], link[:url], :class => "nav-link", :title => link[:description], :itemprop => "relatedLink" %>
-          <% end unless link[:url].nil? %>
+            <%= link_to name, url, :class => "nav-link", :title => title, :itemprop => "relatedLink" %>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>
