@@ -3,7 +3,7 @@
 class Brand
   # Accessible properties
   attr_reader :name, :default, :slug, :tagline, :image_url, :short_description, :long_description, :compatibility,
-              :privacy_policy, :keywords, :email, :phone, :street_address, :zip_code, :locality, :navigation_menu
+              :privacy_policy, :keywords, :email, :phone, :street_address, :zip_code, :locality
 
   # Initialize properties
   def initialize(entry)
@@ -22,10 +22,5 @@ class Brand
     @street_address      	= entry.fields[:street_address]
     @zip_code            	= entry.fields[:zip_code]
     @locality            	= entry.fields[:locality]
-    @navigation_menu	= entry.fields[:navigation_menu].to_a.map do |navigation_item|
-      class_name	= navigation_item.sys[:content_type].id
-      class_name[0]	= class_name[0].upcase
-      class_name.constantize.new(navigation_item)
-    end
   end
 end

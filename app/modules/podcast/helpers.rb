@@ -53,11 +53,6 @@ module Sinatra
         settings.development? ? url : url.sub('http://', 'https://')
       end
 
-      # RSS subscription URL (opens default client)
-      def subscribe_url
-        "podcast://#{request.host_with_port}/podcast"
-      end
-
       # Allowed numbers of items for episode search
       def search_items
         Sinatra::Podcast::Defaults::SEARCH_ITEMS

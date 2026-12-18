@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:meta";
+
 $white:    #FFFFFF;
 $gray-100: #F8F8F8;
 $gray-200: #EEEEEE;
@@ -31,6 +34,7 @@ $light:         $gray-100;
 $dark:          $gray-800;
 
 $body-color:                $gray-900;
+$color-mode-type:           media-query;
 $body-secondary-color:      $gray-600;
 $link-decoration:           none;
 $link-hover-decoration:     none;
@@ -62,6 +66,11 @@ $headings-font-family:        inherit;
 $headings-color:              inherit;
 $small-font-size:             80%;
 
+$navbar-light-color:                var(--bs-secondary-color);
+$navbar-light-hover-color:          var(--bs-link-hover-color);
+$navbar-light-brand-color:          $navbar-light-color;
+$navbar-light-brand-hover-color:    $navbar-light-hover-color;
+
 $navbar-dark-color:                 $gray-500;
 $navbar-dark-hover-color:           $gray-100;
 $navbar-dark-active-color:          $gray-100;
@@ -82,10 +91,20 @@ $list-group-item-padding-x:         1.25rem;
 @import "bootstrap-5.3.8/bootstrap.scss";
 @import "fontawesome-5.15.4/fontawesome.scss";
 @import "fontawesome-5.15.4/solid.scss";
-@import "fonts.scss";
+@include meta.load-css("fonts");
 
 * {
   font-family: "Open Sans", sans-serif;
+}
+
+body {
+  --bs-body-font-size: clamp(.9375rem, .90625rem + .125vw, 1rem);
+}
+
+.btn {
+  --bs-btn-font-size: var(--bs-body-font-size);
+  max-width: 100%;
+  @include text-truncate();
 }
 
 h1, h2, h3 {
@@ -95,39 +114,49 @@ h1, h2, h3 {
   text-overflow: ellipsis;
 }
 
-h1.card-header, h2, h3 {
-  font-size: $font-size-base;
-}
-
-.navbar-dark {
-
-  .navbar-brand {
-    color: $navbar-dark-color;
-  }
-
-  .navbar-brand:hover, .navbar-brand:active {
-    color: $navbar-dark-hover-color;
-  }
-
+h1.card-header, h2, h3, .form-select {
+  font-size: var(--bs-body-font-size);
 }
 
 .site-hero {
-  background-image: url("/images/layout/header.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  $highlight: color.mix($gray-700, $gray-800, 35%);
+  $shadow: color.mix($gray-800, $gray-900, 20%);
+
+  background-image: linear-gradient(65deg,
+    $gray-900, $shadow 6%, $gray-800 17%, $highlight 25%, $gray-800 33%, $shadow 44%,
+    $gray-900 50%, $shadow 56%, $gray-800 67%, $highlight 75%, $gray-800 83%, $shadow 94%, $gray-900);
   text-shadow: 1px 1px 1px #111111;
 
-  h1 {
+  &.home-hero {
+    .podcast-icon {
+      filter: grayscale(1);
+    }
+
+    a:hover .podcast-icon, a:focus-visible .podcast-icon {
+      filter: none;
+    }
+
+  }
+
+  h1, #tagline {
     color: $gray-200;
     font-family: "Passion One", sans-serif;
   }
 
+  #description {
+    color: $gray-400;
+    font-size: clamp(var(--description-min, .875rem), .6875rem + .75vw, 1.25rem);
+  }
+
   .lead {
-    color: $gray-200;
+    --description-min: 1rem;
 
     p {
       text-align: justify;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
 
     a {
@@ -146,9 +175,19 @@ h1.card-header, h2, h3 {
     text-shadow: none !important;
   }
 
+  .btn-lg {
+    --bs-btn-font-size: clamp(1rem, .875rem + .5vw, 1.25rem);
+  }
+
   #footnote {
-    margin: 0 auto;
-    max-width: 75%;
+    color: $gray-600;
+    font-size: clamp(.75rem, .6875rem + .25vw, $font-size-sm);
+    margin-top: $spacer * 2;
+    padding-bottom: $spacer * 2;
+
+    @media (orientation: landscape) {
+      margin-top: $spacer * 4;
+    }
 
     a {
       white-space: nowrap;
@@ -161,7 +200,6 @@ h1.card-header, h2, h3 {
     a:hover, a:active {
       color: $gray-200;
     }
-
   }
 
 }
@@ -170,8 +208,13 @@ h1.card-header, h2, h3 {
   text-align: justify !important;
 }
 
-.bg-light {
-  background-color: $gray-200 !important;
+.btn-outline-primary {
+  --bs-btn-hover-color: #{$white};
+
+  @include color-mode(dark) {
+    --bs-btn-color: var(--bs-link-color);
+    --bs-btn-border-color: var(--bs-link-color);
+  }
 }
 
 .box-shadow {
@@ -180,6 +223,13 @@ h1.card-header, h2, h3 {
 
 .badge {
   text-transform: uppercase;
+}
+
+@include color-mode(dark) {
+  .genre-list .badge {
+    background-color: var(--bs-link-color) !important;
+    color: $gray-900 !important;
+  }
 }
 
 .lead, footer, .card-body p {
@@ -197,11 +247,14 @@ h1.card-header, h2, h3 {
     object-fit: cover;
     width: 100%;
   }
-
 }
 
 .card-body.row {
   padding-top: 1.25rem;
+
+  > .col {
+    min-width: 0;
+  }
 }
 
 .card-body .list-group-item div {
@@ -246,7 +299,6 @@ h1.card-header, h2, h3 {
     font-size: $font-size-lg;
     text-shadow: 1px 1px 2px $gray-900;
   }
-
 }
 
 #episode-list {
@@ -260,9 +312,7 @@ h1.card-header, h2, h3 {
     li {
       display: inline;
     }
-
   }
-
 }
 
 #media-player {
@@ -279,12 +329,6 @@ h1.card-header, h2, h3 {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
-  #media-share-links a {
-    font-size: $font-size-sm !important;
-    text-shadow: none !important;
-  }
-
 }
 
 #loading-indicator {
@@ -296,33 +340,8 @@ h1.card-header, h2, h3 {
 }
 
 @media screen and (orientation:portrait) {
-
   .navbar-brand {
     font-size: $font-size-base !important;
-  }
-
-  .site-hero {
-    padding-bottom: $spacer * 2;
-
-    h1 {
-      font-size: $font-size-lg * 1.25;
-      margin: $spacer * 2 0 0 0;
-    }
-
-    .lead {
-      margin: $spacer auto $spacer * 2 auto;
-    }
-
-    .lead, .btn {
-      font-size: $font-size-base;
-    }
-
-    #footnote {
-      max-width: 75vw;
-      margin-top: $spacer * 2;
-      font-size: $font-size-sm * 0.75;
-    }
-
   }
 
   #loading-indicator {
@@ -347,27 +366,6 @@ h1.card-header, h2, h3 {
 }
 
 @media screen and (orientation:landscape) {
-
-  .site-hero {
-    padding-bottom: $spacer * 2;
-
-    h1 {
-      font-size: $font-size-lg * 3;
-      margin: $spacer * 6 0 0 0;
-    }
-
-    .lead {
-      margin: $spacer auto $spacer * 4 auto;
-      font-size: $font-size-lg;
-    }
-
-    #footnote {
-      margin-top: $spacer * 4;
-      font-size: $font-size-sm;
-    }
-
-  }
-
   #loading-indicator {
     top: 35vh;
     left: 45vw;
@@ -379,137 +377,18 @@ h1.card-header, h2, h3 {
       width: 8vw;
       height: 8vw;
     }
-
   }
 
   #lightbox-image {
     width: 90vh;
     height: 90vh;
   }
-
-}
-
-@media (orientation:landscape) and (min-width: 1921px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 35vw;
-    }
-
-    #footnote {
-      max-width: 25vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 1920px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 40vw;
-    }
-
-    #footnote {
-      max-width: 30vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 1375px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 60vw;
-    }
-
-    #footnote {
-      max-width: 45vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 920px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 70vw;
-    }
-
-    #footnote {
-      max-width: 50vw;
-    }
-
-  }
-
-}
-
-@media (orientation:landscape) and (max-width: 790px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 75vw;
-    }
-
-    #footnote {
-      max-width: 65vw;
-    }
-
-  }
-
-}
-
-@media (orientation:portrait) and (min-width: 1024px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 60vw;
-    }
-
-    #footnote {
-      max-width: 50vw;
-    }
-
-  }
-
-}
-
-@media (orientation:portrait) and (min-width: 768px) and (max-width: 1023px) {
-
-  .site-hero {
-
-    .lead {
-      max-width: 75vw;
-    }
-
-    #footnote {
-      max-width: 60vw;
-    }
-
-  }
-
 }
 
 @media (max-width: 768px) {
-
   #episode-search {
-
     select {
-      font-size: $font-size-sm;
       margin: 2px 0;
     }
-
   }
-
 }

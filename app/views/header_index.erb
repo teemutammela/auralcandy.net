@@ -1,0 +1,24 @@
+<% content_tag :header, :class => "box-shadow" do %>
+  <%= erb :navigation, :locals => { :brand => brand } %>
+  <% content_tag :div, :class => "site-hero home-hero text-center text-light py-5" do %>
+    <% content_tag :div, :class => "container py-lg-5" do %>
+      <%= content_tag :h1, brand, :class => "display-1 lh-1 text-wrap px-3 px-md-0 mb-2" %>
+      <%= content_tag :p, tagline, :id => "tagline", :class => "display-5 text-truncate mb-4" %>
+      <%= content_tag :p, description, :id => "description", :class => "col-lg-8 mx-auto px-3 px-md-0 mb-0", :itemprop => "description" %>
+      <% content_tag :div, :class => "d-flex flex-wrap justify-content-center gap-3 mt-5" do %>
+        <% [
+          ["Apple Podcasts", "apple", "https://podcasts.apple.com/podcast/id291192514"],
+          ["Amazon Music", "amazonmusic", "https://music.amazon.com/podcasts/a25d87c6-b859-4ddb-90b8-34ca217bc931/auralcandy-net---premium-house-music-podcast"],
+          ["Castbox", "castbox", "https://castbox.fm/channel/id3057509"],
+          ["Podcast Addict", "podcastaddict", "https://podcastaddict.com/podcast/auralcandynet-premium-house-music-podcast/2037578"],
+          ["RSS", "rss", "/podcast", "RSS feed"]
+        ].each do |name, icon, url, label| %>
+          <% label ||= "Listen on #{name}" %>
+          <% link_to url, :title => label do %>
+            <%= image_tag "/images/podcast-icons/#{icon}.svg", :alt => label, :width => 44, :height => 44, :class => "podcast-icon" %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

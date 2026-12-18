@@ -3,11 +3,6 @@
 module Sinatra
   module Podcast
     module Queries
-      # Query entries and wrap them as requested objects
-      def objects(wrapper, options)
-        settings.delivery.entries(options).to_a.map { |item| wrapper.constantize.new(item) }
-      end
-
       # Get all brands and wrap them as 'Brand' objects
       def brands
         options = {
@@ -16,7 +11,7 @@ module Sinatra
           order: 'sys.createdAt'
         }
 
-        objects('Brand', options)
+        settings.delivery.entries(options).map { |entry| Brand.new(entry) }
       end
 
       # Build a hash list of all genres (e.g. genre_name: 'Genre Name')
@@ -35,12 +30,12 @@ module Sinatra
 
       # Get episodes using requested options and wrap them as 'Episode' objects
       def episodes(options)
-        # Set default options unless defined in the options hash
-        options[:content_type]  = 'episode'
-        options[:include]       = 2 unless options.key?(:include)
-        options[:order]         = '-fields.releaseDate' unless options.key?(:order)
+        episode_entries(options).map { |entry| Episode.new(entry) }
+      end
 
-        objects('Episode', options)
+      def episode_entries(options)
+        defaults = { content_type: 'episode', include: 2, order: '-fields.releaseDate' }
+        settings.delivery.entries(defaults.merge(options))
       end
 
       # Get a list of years with published episodes
@@ -102,13 +97,6 @@ module Sinatra
         settings.delivery.entries(options).map { |episode| episode.fields[:slug] }
       end
 
-      # Get a single episode by ID and wrap as 'Episode' object, halt if not found
-      def episode_by_id(id)
-        episode = settings.delivery.entry(id, include: 2)
-        halt 404 if episode.nil?
-        Episode.new(episode)
-      end
-
       # Search episodes via filters
       def search_episodes(brand, genre, limit, order, id, page)
         # Parse option variables
@@ -154,9 +142,10 @@ module Sinatra
         options.merge!(skip: page * options[:limit])
 
         # Query episodes, get total sum of episodes, pass parameters back for pagination link
+        entries = episode_entries(options)
         {
-          episodes: episodes(options),
-          pages: (settings.delivery.entries(options.merge(content_type: 'episode')).total / options[:limit].to_f).ceil,
+          episodes: entries.map { |entry| Episode.new(entry) },
+          pages: (entries.total / options[:limit].to_f).ceil,
           page_url: create_page_url(brand, genre, limit, order, id)
         }
       end

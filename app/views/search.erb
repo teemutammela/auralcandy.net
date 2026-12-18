@@ -4,7 +4,7 @@
       <% content_tag :div, :class => "row g-2" do %>
         <% form[:fields].each do |id, value| %>
           <% content_tag :div, :class => "col-md-3" do %>
-            <%= content_tag :label, value[:name], :class => "form-label d-none d-md-block d-lg-block d-xl-block text-muted small", :for => id %>
+            <%= content_tag :label, value[:name], :class => "form-label d-none d-md-block text-muted small", :for => id %>
             <%= select_tag id.to_sym, :id => id, :options => value[:options], :selected => selected[id], :class => "form-select" %>
           <% end %>
         <% end %>

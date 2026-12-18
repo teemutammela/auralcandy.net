@@ -15,10 +15,8 @@
     },
     :header => {
       :brand            => current_brand.name,
-      :links            => site_locals[:links],
       :title            => episode.title,
       :description      => md(episode.description ? episode.description : episode.brand.long_description),
-      :image_url        => episode.image_url,
       :button_text      => "Play Episode",
       :button_title     => "Play Episode (#{episode.duration})",
       :button_url       => false,
@@ -36,8 +34,6 @@
       :preview          => false,
       :djs              => episode.djs,
       :title            => episode.title,
-      :description      => md(episode.description ? episode.description : episode.brand.long_description),
-      :labels           => episode.labels,
       :track_list       => episode.track_list,
       :published        => episode.published,
       :natural          => episode.published_natural,
@@ -54,10 +50,10 @@
 <% content_tag :html, :lang => "en" do %>
   <%= erb :head, :locals => locals[:head] %>
   <% content_tag :body, :itemtype => "https://schema.org/WebPage", :itemscope => true, :data => {:bs_no_jquery => true} do %>
-    <%= erb :header, :locals => locals[:header] %>
+    <%= erb :header_episode, :locals => locals[:header] %>
     <% content_tag :main do %>
       <%= erb :lightbox %>
-      <% content_tag :div, :class => "pt-4 pb-0 bg-light" do %>
+      <% content_tag :div, :class => "pt-4 pb-0 bg-body-secondary" do %>
         <% content_tag :div, :class => "container" do %>
           <%= erb :card, :locals => locals[:episode] %>
           <% search_params[:id] = episode.id %>
