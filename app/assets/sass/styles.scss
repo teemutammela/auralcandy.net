@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:meta";
+
 $white:    #FFFFFF;
 $gray-100: #F8F8F8;
 $gray-200: #EEEEEE;
@@ -88,7 +91,7 @@ $list-group-item-padding-x:         1.25rem;
 @import "bootstrap-5.3.8/bootstrap.scss";
 @import "fontawesome-5.15.4/fontawesome.scss";
 @import "fontawesome-5.15.4/solid.scss";
-@import "fonts.scss";
+@include meta.load-css("fonts");
 
 * {
   font-family: "Open Sans", sans-serif;
@@ -116,8 +119,8 @@ h1.card-header, h2, h3, .form-select {
 }
 
 .site-hero {
-  $highlight: mix($gray-700, $gray-800, 35%);
-  $shadow: mix($gray-800, $gray-900, 20%);
+  $highlight: color.mix($gray-700, $gray-800, 35%);
+  $shadow: color.mix($gray-800, $gray-900, 20%);
 
   background-image: linear-gradient(65deg,
     $gray-900, $shadow 6%, $gray-800 17%, $highlight 25%, $gray-800 33%, $shadow 44%,
@@ -244,7 +247,6 @@ h1.card-header, h2, h3, .form-select {
     object-fit: cover;
     width: 100%;
   }
-
 }
 
 .card-body.row {
@@ -297,7 +299,6 @@ h1.card-header, h2, h3, .form-select {
     font-size: $font-size-lg;
     text-shadow: 1px 1px 2px $gray-900;
   }
-
 }
 
 #episode-list {
@@ -311,9 +312,7 @@ h1.card-header, h2, h3, .form-select {
     li {
       display: inline;
     }
-
   }
-
 }
 
 #media-player {
@@ -330,7 +329,6 @@ h1.card-header, h2, h3, .form-select {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
 }
 
 #loading-indicator {
@@ -342,7 +340,6 @@ h1.card-header, h2, h3, .form-select {
 }
 
 @media screen and (orientation:portrait) {
-
   .navbar-brand {
     font-size: $font-size-base !important;
   }
@@ -369,7 +366,6 @@ h1.card-header, h2, h3, .form-select {
 }
 
 @media screen and (orientation:landscape) {
-
   #loading-indicator {
     top: 35vh;
     left: 45vw;
@@ -381,24 +377,18 @@ h1.card-header, h2, h3, .form-select {
       width: 8vw;
       height: 8vw;
     }
-
   }
 
   #lightbox-image {
     width: 90vh;
     height: 90vh;
   }
-
 }
 
 @media (max-width: 768px) {
-
   #episode-search {
-
     select {
       margin: 2px 0;
     }
-
   }
-
 }

@@ -15,7 +15,7 @@
         ].each do |name, icon, url, label| %>
           <% label ||= "Listen on #{name}" %>
           <% link_to url, :title => label do %>
-            <%= image_tag "/images/podcast-icons/#{icon}-flat.svg", :alt => label, :width => 44, :height => 44, :class => "podcast-icon" %>
+            <%= image_tag "/images/podcast-icons/#{icon}.svg", :alt => label, :width => 44, :height => 44, :class => "podcast-icon" %>
           <% end %>
         <% end %>
       <% end %>

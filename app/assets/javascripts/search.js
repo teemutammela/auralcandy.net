@@ -123,13 +123,8 @@ const Search = {
   /* Update episode list using search parameters (data from history event) */
   setSearchState: function (data) {
     const search = AppDom.query('#episode-search')
-    const queryString = window.location.search
-    const brand = data ? data.brand : 'any'
-    const genre = data ? data.genre : 'any'
-    const limit = data ? parseInt(data.limit) : 15
-    const order = data ? data.order : 'date-desc'
-    const id = data ? data.id : null
-    let page = data ? data.page : 1
+    const { brand, genre, order, id, page } = data
+    const limit = parseInt(data.limit)
 
     // Set search form selected values
     AppDom.query('select#brand', search).value = brand
@@ -137,22 +132,10 @@ const Search = {
     AppDom.query('select#limit', search).value = limit
     AppDom.query('select#order', search).value = order
 
-    if (data) {
-      const url = `/search/${brand}/${genre}/${limit}/${order}/${id}/${page}`
-
-      // Update episode list data-parameters and content
-      Search.setSearchParameters(brand, genre, limit, order)
-      AppDom.setData(AppDom.query('#episode-list'), 'page', page)
-      Search.loadEpisodeList(url)
-    } else {
-      if (queryString.length !== 0) {
-        const urlParameters = new URLSearchParams(queryString)
-        page = parseInt(urlParameters.get('page')) || 1
-      }
-
-      AppDom.setData(AppDom.query('#episode-list'), 'page', page)
-      Search.initSearchForm(false)
-    }
+    // Update episode list data-parameters and content
+    Search.setSearchParameters(brand, genre, limit, order)
+    AppDom.setData(AppDom.query('#episode-list'), 'page', page)
+    Search.loadEpisodeList(`/search/${brand}/${genre}/${limit}/${order}/${id}/${page}`)
   },
 
   /* Init page history event and add search parameters to URL */
@@ -237,7 +220,7 @@ const Search = {
   },
 
   /* Initialize episode search when form values are changed */
-  initSearchForm: function (setUrlParameters) {
+  initSearchForm: function () {
     const search = AppDom.query('#episode-search')
 
     Search.setSearchParameters(
@@ -249,9 +232,7 @@ const Search = {
 
     Search.getSearchParameters()
 
-    if (setUrlParameters === true) {
-      Search.setUrlParameters()
-    }
+    Search.setUrlParameters()
   }
 }
 
@@ -263,7 +244,7 @@ AppDom.ready(function () {
   // Initialize episode search when form values are changed
   AppDom.queryAll('#episode-search select').forEach(function (select) {
     select.addEventListener('change', function () {
-      Search.initSearchForm(true)
+      Search.initSearchForm()
     })
   })
 
