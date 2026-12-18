@@ -127,17 +127,6 @@ h1.card-header, h2, h3, .form-select {
     $gray-900 50%, $shadow 56%, $gray-800 67%, $highlight 75%, $gray-800 83%, $shadow 94%, $gray-900);
   text-shadow: 1px 1px 1px #111111;
 
-  &.home-hero {
-    .podcast-icon {
-      filter: grayscale(1);
-    }
-
-    a:hover .podcast-icon, a:focus-visible .podcast-icon {
-      filter: none;
-    }
-
-  }
-
   h1, #tagline {
     color: $gray-200;
     font-family: "Passion One", sans-serif;
